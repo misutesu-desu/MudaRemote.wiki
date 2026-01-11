@@ -1,10 +1,10 @@
 ### 🟢 1. Core Identification & Connectivity
 *   **`token`**: Your Discord Account Token. **Warning:** Use a self-bot at your own risk; it violates Discord's ToS.
 *   **`channel_id`**: The ID of the text channel where the bot will roll and monitor messages.
-*   **`prefix`**: The prefix for the **helper bot** commands (not Mudae).
-*   **`mudae_prefix`**: The prefix used by the Mudae bot in your server (usually `$` or `&`).
+*   **`prefix`**: The prefix for the trigger selfbot (not Mudae) just set ///////.
+*   **`mudae_prefix`**: The prefix used by the Mudae bot in your server (usually `$`).
 *   **`roll_command`**: The specific roll command to use (e.g., `wa`, `ha`, `wg`, `ma`).
-*   **`use_slash_rolls`**: (Boolean) If `true`, uses Discord Slash Commands (`/wa`). This is safer and often provides a +10% kakera bonus and extra rolls.
+*   **`use_slash_rolls`**: (Boolean) If `true`, uses Discord Slash Commands (`/wa`). This is safer and often provides a +10% kakera bonus. Set `roll_speed` 2 or above when enabling slash commands.
 
 ### 🟡 2. Rolling & Timing Logic
 *   **`rolling`**: (Boolean) If `false`, the bot will only snipe and won't spend its own rolls.
@@ -24,11 +24,11 @@
 *   **`reactive_snipe_on_own_rolls`**: (Boolean) If `true`, the bot will click the claim button immediately if a wishlist/high-value character appears during its own rolling sequence.
 
 ### 💎 4. Kakera & Power Management
-*   **`kakera_reaction_snipe_mode`**: (Boolean) Automatically clicks Kakera buttons (crystals) to earn currency.
-*   **`kakera_reaction_snipe_delay`**: Delay before clicking a Kakera crystal.
+*   **`kakera_reaction_snipe_mode`**: (Boolean) Automatically clicks others' Kakera buttons to earn kakera.
+*   **`kakera_reaction_snipe_delay`**: Delay before clicking a Kakera reaction.
 *   **`kakera_reaction_snipe_targets`**: List of usernames. If empty, it clicks everyone's kakera. If populated, it only snipes kakera from these specific users (useful for alts).
-*   **`dk_power_management`**: (Boolean) If `true`, the bot monitors your Kakera Power. It will only send the `$dk` command if your power is too low to react to a crystal, maximizing efficiency.
-*   **`only_chaos`**: (Boolean) If `true`, the bot only reacts to Kakera on characters that have 10+ keys (Chaos Kakera).
+*   **`dk_power_management`**: (Boolean) If `true`, the bot monitors your Kakera Power. It will only send the `$dk` command if your power is too low to react to a kakera reaction, maximizing efficiency.
+*   **`only_chaos`**: (Boolean) If `true`, the bot only reacts to Kakera on characters that have 10+ keys (Chaos Key).
 *   **`kakera_snipe_threshold`**: Minimum value of a character for the bot to consider it a "Value Snipe" even if not on wishlist.
 
 ### 🛡️ 5. Humanization & Anti-Ban
