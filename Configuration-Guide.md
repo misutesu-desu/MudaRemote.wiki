@@ -13,6 +13,8 @@
 *   **`time_rolls_to_claim_reset`**: (Advanced) If `true`, the bot calculates your claim reset time. It will delay your rolling session so that it finishes exactly when your claim resets, ensuring you don't "waste" a claim right before a reset happens.
 *   **`skip_initial_commands`**: If `true`, the bot won't send `$limroul`, `$dk`, or `$daily` on startup, only `$tu`.
 *   **`delay_seconds`**: (Internal) Base delay used for periodic status checks.
+*   **`claim_interval`**: (Manual Override) The base claim reset interval of your server in minutes (Default: `180`). Used for local state calculation when minimized $tu mode is active.
+*   **`roll_interval`**: (Manual Override) The base roll reset interval of your server in minutes (Default: `60`).
 
 ### 🔴 3. Claiming & Sniping (Characters)
 *   **`min_kakera`**: The minimum value a character must have for the bot to claim it automatically.
