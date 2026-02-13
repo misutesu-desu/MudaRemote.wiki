@@ -19,6 +19,7 @@
 ### 🔴 3. Claiming & Sniping (Characters)
 *   **`min_kakera`**: The minimum value a character must have for the bot to claim it automatically.
 *   **`wishlist`**: A list of character names. The bot will always try to claim these regardless of value.
+*   **`avoid_list`**: (Anti-Wishlist) A list of character names the bot will **never** claim, even if they are high value or on your wishlist.
 *   **`snipe_mode`**: (Boolean) If `true`, the bot snipes characters rolled by **other users** if they are in your `wishlist`.
 *   **`snipe_delay`**: Delay in seconds before sniping a character from someone else (to look more human).
 *   **`snipe_ignore_min_kakera_reset`**: If `true`, and your claim reset is <60 mins away, the bot will claim *any* character (0 value) just to ensure the claim isn't wasted.
