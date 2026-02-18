@@ -8,7 +8,7 @@
 
 ### 🟡 2. Rolling & Timing Logic
 *   **`rolling`**: (Boolean) Master switch for rolling. If `false`, the bot enters **Snipe-Only (Ghost) Mode** — it will never send roll commands, only passively monitor the channel and snipe characters/kakera from others' rolls. Ideal for stealth setups.
-*   **`roll_speed`**: Delay in seconds between each individual roll command. Lower values roll faster but risk rate limits. Recommended: `0.4` for text, `1.2`–`2.0` for slash. The bot enforces a minimum of `0.2s` for slash.
+*   **`roll_speed`**: Delay in seconds between each individual roll command. Lower values roll faster but risk rate limits. Recommended: `0.4` for text, `2.0+` for slash.
 *   **`start_delay`**: Number of seconds to wait after the bot connects to Discord before it begins any actions. Useful to stagger multiple presets or avoid suspicion on login.
 *   **`delay_seconds`**: Base delay (in seconds) used for internal periodic status checks and fallback wait calculations. Can usually be left at `0`.
 *   **`time_rolls_to_claim_reset`**: (Boolean, Advanced) If `true`, the bot calculates your claim reset time and deliberately delays its rolling session so the last roll finishes right *after* the reset. This way, if a valuable character appears, you get a fresh claim right instead of needing `$rt`. Especially effective when combined with `reactive_snipe_on_own_rolls`.
