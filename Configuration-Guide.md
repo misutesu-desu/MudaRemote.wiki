@@ -32,7 +32,6 @@
 ### 💎 4. Kakera & Power Management
 *   **`kakera_reaction_snipe_mode`**: (Boolean) If `true`, the bot automatically clicks kakera buttons on **other users'** character rolls to earn kakera currency. This works independently from character claiming.
 *   **`kakera_reaction_snipe_delay`**: Delay in seconds before clicking a kakera button on someone else's roll. Helps avoid suspicion.
-*   **`kakera_reaction_snipe_targets`**: A list of Discord usernames (lowercase). If populated, the bot will **only** click kakera on rolls from these specific users. If empty (`[]`), it clicks everyone's kakera. Useful to only snipe from friends/alts.
 *   **`dk_power_management`**: (Boolean) If `true`, the bot monitors your Kakera Power percentage via `$tu`. When your power drops below the cost of a single reaction, it automatically sends `$dk` to consume a DK item and restore power. This maximizes your DK item efficiency — it only uses one when truly needed.
 *   **`only_chaos`**: (Boolean) If `true`, the bot only clicks kakera buttons on characters that have **10+ keys** (Chaos Kakera). Chaos kakera consumes half the normal power cost, making this an efficient farming strategy.
 *   **`kakera_snipe_mode`**: (Boolean) Enables **Value Sniping** — the bot will claim characters rolled by others if their kakera value exceeds `kakera_snipe_threshold`, even if they're not on your wishlist. A way to passively build a high-value harem.
