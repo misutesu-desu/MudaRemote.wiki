@@ -3,7 +3,7 @@
 *   **`channel_id`**: The numeric ID of the Discord text channel where the bot will operate. Right-click a channel and select "Copy Channel ID" (Developer Mode must be enabled in Discord settings).
 *   **`prefix`**: The command prefix for the self-bot itself (not Mudae). Set this to something you'll never accidentally type, like `"/////////////"`. It is only used internally.
 *   **`mudae_prefix`**: The prefix your server's Mudae bot responds to. Most servers use `$`, but some customize it to `!`, `.`, etc.
-*   **`roll_command`**: The Mudae roll command to use. Common values: `wa` (WAIFU), `ha` (HUSBANDO), `ma` (married), `wg` (game), `hg`, `mg`. Must match the command configured in your server.
+*   **`roll_command`**: The Mudae roll command to use. Common values: `wa`, `ha`, `ma`, `wg` , `hg`, `mg`. Must match the command configured in your server.
 *   **`use_slash_rolls`**: (Boolean) If `true`, the bot sends rolls as Discord Slash Commands (`/wa`, `/ha`, etc.) instead of text commands. Slash commands grant a **+10% kakera bonus** from Mudae. **Important:** Requires a higher `roll_speed` (2.0+ seconds recommended) to avoid Discord rate limits. If slash fails repeatedly, the bot will NOT fall back to text — it stays silent for stealth.
 
 ### 🟡 2. Rolling & Timing Logic
