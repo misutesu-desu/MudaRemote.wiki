@@ -3,12 +3,12 @@
 *   **`channel_id`**: The numeric ID of the Discord text channel where the bot will operate. Right-click a channel and select "Copy Channel ID" (Developer Mode must be enabled in Discord settings).
 *   **`prefix`**: The command prefix for the self-bot itself (not Mudae). Set this to something you'll never accidentally type, like `"/////////////"`. It is only used internally.
 *   **`mudae_prefix`**: The prefix your server's Mudae bot responds to. Most servers use `$`, but some customize it to `!`, `.`, etc.
-*   **`roll_command`**: The Mudae roll command to use. Common values: `wa`, `ha`, `ma`, `wg` , `hg`, `mg`. Must match the command configured in your server.
+*   **`roll_command`**: The Mudae roll command to use. Common values: `wa` (WAIFU), `ha` (HUSBANDO), `ma` (married), `wg` (game), `hg`, `mg`. Must match the command configured in your server.
 *   **`use_slash_rolls`**: (Boolean) If `true`, the bot sends rolls as Discord Slash Commands (`/wa`, `/ha`, etc.) instead of text commands. Slash commands grant a **+10% kakera bonus** from Mudae. **Important:** Requires a higher `roll_speed` (2.0+ seconds recommended) to avoid Discord rate limits. If slash fails repeatedly, the bot will NOT fall back to text — it stays silent for stealth.
 
 ### 🟡 2. Rolling & Timing Logic
 *   **`rolling`**: (Boolean) Master switch for rolling. If `false`, the bot enters **Snipe-Only (Ghost) Mode** — it will never send roll commands, only passively monitor the channel and snipe characters/kakera from others' rolls. Ideal for stealth setups.
-*   **`roll_speed`**: Delay in seconds between each individual roll command. Lower values roll faster but risk rate limits. Recommended: `0.4` for text, `2.0+` for slash.
+*   **`roll_speed`**: Delay in seconds between each individual roll command. Lower values roll faster but risk rate limits. Recommended: `0.4` for text, `1.2`–`2.0` for slash. The bot enforces a minimum of `0.2s` for slash.
 *   **`start_delay`**: Number of seconds to wait after the bot connects to Discord before it begins any actions. Useful to stagger multiple presets or avoid suspicion on login.
 *   **`delay_seconds`**: Base delay (in seconds) used for internal periodic status checks and fallback wait calculations. Can usually be left at `0`.
 *   **`time_rolls_to_claim_reset`**: (Boolean, Advanced) If `true`, the bot calculates your claim reset time and deliberately delays its rolling session so the last roll finishes right *after* the reset. This way, if a valuable character appears, you get a fresh claim right instead of needing `$rt`. Especially effective when combined with `reactive_snipe_on_own_rolls`.
@@ -32,11 +32,13 @@
 ### 💎 4. Kakera & Power Management
 *   **`kakera_reaction_snipe_mode`**: (Boolean) If `true`, the bot automatically clicks kakera buttons on **other users'** character rolls to earn kakera currency. This works independently from character claiming.
 *   **`kakera_reaction_snipe_delay`**: Delay in seconds before clicking a kakera button on someone else's roll. Helps avoid suspicion.
+*   **`kakera_reaction_snipe_targets`**: A list of Discord usernames (lowercase). If populated, the bot will **only** click kakera on rolls from these specific users. If empty (`[]`), it clicks everyone's kakera. Useful to only snipe from friends/alts.
 *   **`dk_power_management`**: (Boolean) If `true`, the bot monitors your Kakera Power percentage via `$tu`. When your power drops below the cost of a single reaction, it automatically sends `$dk` to consume a DK item and restore power. This maximizes your DK item efficiency — it only uses one when truly needed.
 *   **`only_chaos`**: (Boolean) If `true`, the bot only clicks kakera buttons on characters that have **10+ keys** (Chaos Kakera). Chaos kakera consumes half the normal power cost, making this an efficient farming strategy.
 *   **`kakera_snipe_mode`**: (Boolean) Enables **Value Sniping** — the bot will claim characters rolled by others if their kakera value exceeds `kakera_snipe_threshold`, even if they're not on your wishlist. A way to passively build a high-value harem.
 *   **`kakera_snipe_threshold`**: The minimum kakera value required for Value Sniping. Only used when `kakera_snipe_mode` is `true`. Example: `400` means only snipe characters worth 400+ kakera.
 *   **`reactive_kakera_delay_range`**: A list of two numbers (e.g., `[0.3, 1.0]`). When the bot clicks a kakera button on its **own** rolls, it picks a random delay within this range. This adds natural variance to your click timing. The first number is the minimum delay, the second is the maximum.
+*   **`kakera_power_thresholds`**: A dictionary Mapping kakera emojis to minimum power requirements. Example: `{"kakeraY": 80, "kakeraO": 90}`. The bot will only click the specified kakera if your current power is at or above the threshold. Helps save power for higher tier kakera.
 
 ### 🛡️ 5. Humanization & Anti-Detection
 *   **`humanization_enabled`**: (Boolean) Master switch for humanization features. When `true`, the bot adds random jitter to its timing, checks for channel activity before rolling, and generally behaves more like a human player. **Strongly recommended** for long-term use.
@@ -54,3 +56,4 @@
 *   **`claim_emojis`**: Custom list of emoji names/characters that the bot recognizes as "claim" buttons. Default: `["💖", "💗", "💘", "❤️", "💓", "💕", "♥️"]`. If set to `null` (or omitted), defaults are used. If set to an empty list `[]`, the bot won't click any claim buttons.
 *   **`kakera_emojis`**: Custom list of Mudae kakera emoji names the bot should click. Default: `["kakeraY", "kakeraO", "kakeraR", "kakeraW", "kakeraL", "kakeraP", "kakeraD", "kakeraC"]`. The bot clicks these in priority order: **P (free) > C > L > W > R > O > D > Y > G > T > kakera**. Sphere emojis are always clicked with maximum priority and consume no power.
 *   **`chaos_emojis`**: Custom list of Chaos Kakera emoji names (for characters with 10+ keys). Same format as `kakera_emojis`. Chaos reactions consume **half** the normal power cost.
+*   **`autostart`**: (Boolean) If `true`, the preset adds a shortcut in your Windows Startup folder, allowing the bot to run automatically in the background when the PC boots up.
