@@ -1,59 +1,110 @@
-### 🟢 1. Core Identification & Connectivity
-*   **`token`**: Your Discord Account Token. This is used to log in as a self-bot. **Warning:** Self-botting violates Discord's Terms of Service — use at your own risk. Never share your token publicly.
-*   **`channel_id`**: The numeric ID of the Discord text channel where the bot will operate. Right-click a channel and select "Copy Channel ID" (Developer Mode must be enabled in Discord settings).
-*   **`prefix`**: The command prefix for the self-bot itself (not Mudae). Set this to something you'll never accidentally type, like `"/////////////"`. It is only used internally.
-*   **`mudae_prefix`**: The prefix your server's Mudae bot responds to. Most servers use `$`, but some customize it to `!`, `.`, etc.
-*   **`roll_command`**: The Mudae roll command to use. Common values: `wa` (WAIFU), `ha` (HUSBANDO), `ma` (married), `wg` (game), `hg`, `mg`. Must match the command configured in your server.
-*   **`use_slash_rolls`**: (Boolean) If `true`, the bot sends rolls as Discord Slash Commands (`/wa`, `/ha`, etc.) instead of text commands. Slash commands grant a **+10% kakera bonus** from Mudae. **Important:** Requires a higher `roll_speed` (2.0+ seconds recommended) to avoid Discord rate limits. If slash fails repeatedly, the bot will NOT fall back to text — it stays silent for stealth.
+## 🟢 Connection
 
-### 🟡 2. Rolling & Timing Logic
-*   **`rolling`**: (Boolean) Master switch for rolling. If `false`, the bot enters **Snipe-Only (Ghost) Mode** — it will never send roll commands, only passively monitor the channel and snipe characters/kakera from others' rolls. Ideal for stealth setups.
-*   **`roll_speed`**: Delay in seconds between each individual roll command. Lower values roll faster but risk rate limits. Recommended: `0.4` for text, `1.2`–`2.0` for slash. The bot enforces a minimum of `0.2s` for slash.
-*   **`start_delay`**: Number of seconds to wait after the bot connects to Discord before it begins any actions. Useful to stagger multiple presets or avoid suspicion on login.
-*   **`delay_seconds`**: Base delay (in seconds) used for internal periodic status checks and fallback wait calculations. Can usually be left at `0`.
-*   **`time_rolls_to_claim_reset`**: (Boolean, Advanced) If `true`, the bot calculates your claim reset time and deliberately delays its rolling session so the last roll finishes right *after* the reset. This way, if a valuable character appears, you get a fresh claim right instead of needing `$rt`. Especially effective when combined with `reactive_snipe_on_own_rolls`.
-*   **`skip_initial_commands`**: (Boolean) If `true`, the bot skips sending `$limroul`, `$dk`, and `$daily` on startup — it only sends `$tu` to check status. Useful for accounts that don't need daily setup or when minimizing bot footprint.
-*   **`claim_interval`**: The claim reset interval of your server, in minutes. Default: `180` (3 hours). This is used for local timer calculations so the bot doesn't need to send `$tu` after every claim. Only change this if your server has a custom interval.
-*   **`roll_interval`**: The roll reset interval of your server, in minutes. Default: `60` (1 hour). Same purpose as `claim_interval` — used for local scheduling.
+Settings for connecting the bot to Discord and basic setup.
 
-### 🔴 3. Claiming & Sniping (Characters)
-*   **`min_kakera`**: The minimum kakera value a character must have for the bot to auto-claim it. Characters below this threshold are ignored (unless they're on your wishlist). Set to `0` to claim everything.
-*   **`wishlist`**: A list of character names (case-insensitive). The bot will **always** try to claim these characters regardless of their kakera value. Example: `["rem", "makima", "zero two"]`. Names must match exactly how Mudae displays them.
-*   **`avoid_list`**: (Anti-Wishlist) A list of character names the bot will **never** claim under any circumstance — even if they exceed `min_kakera` or appear on your `wishlist`. Useful to block characters you don't want cluttering your harem.
-*   **`snipe_mode`**: (Boolean) If `true`, the bot monitors rolls made by **other users** and attempts to claim characters that match your `wishlist`. This is passive sniping — it watches all Mudae messages in the channel.
-*   **`snipe_delay`**: Delay in seconds before sniping another user's character. A small delay (0.2–2s) helps avoid looking suspicious. Set to `0` for instant sniping (higher detection risk).
-*   **`snipe_ignore_min_kakera_reset`**: (Boolean) If `true` and your claim resets within 60 minutes, the bot will claim *any* character (ignoring `min_kakera`) to avoid wasting a claim right. A "use it or lose it" mode.
-*   **`series_snipe_mode`**: (Boolean) If `true`, the bot snipes characters based on their **series name** rather than individual character names. Works with `series_wishlist`.
-*   **`series_wishlist`**: A list of anime/game series names. The bot will snipe any character from these series. Example: `["chainsaw man", "re:zero", "jujutsu kaisen"]`. The match is substring-based, so `"naruto"` matches "Naruto Shippuden" too.
-*   **`series_snipe_delay`**: Delay in seconds specifically for series-based snipes. Can be different from the regular `snipe_delay`.
-*   **`reactive_snipe_on_own_rolls`**: (Boolean) If `true`, the bot watches its **own** rolls in real-time. If a wishlist or high-value character appears mid-roll, it immediately clicks the claim button without waiting for the full roll sequence to finish. Highly recommended — this is your fastest claim method.
-*   **`reactive_snipe_delay`**: Delay in seconds before reactively claiming during your own rolls. Set to `0` for instant reaction; increase slightly (0.1–0.5) for a more human appearance.
+*   **Discord Token** (`token`): Your Discord account token. Used to log in as a self-bot. **Never share this.**
+*   **Channel ID** (`channel_id`): The ID of the Discord channel the bot operates in. Right-click a channel → Copy Channel ID (requires Developer Mode).
+*   **Self-Bot Prefix** (`prefix`): The self-bot's own command prefix. Set to something you'll never type, like `"/////////////"`.
+*   **Mudae Prefix** (`mudae_prefix`): The prefix your server's Mudae bot uses. Usually `$`.
+*   **Roll Command** (`roll_command`): Which Mudae roll command to use (`wa`, `ha`, `ma`, `wg`, etc.).
+*   **Autostart on Boot** (`autostart`): Create a Windows Startup shortcut so this preset runs automatically when the PC boots.
 
-### 💎 4. Kakera & Power Management
-*   **`kakera_reaction_snipe_mode`**: (Boolean) If `true`, the bot automatically clicks kakera buttons on **other users'** character rolls to earn kakera currency. This works independently from character claiming.
-*   **`kakera_reaction_snipe_delay`**: Delay in seconds before clicking a kakera button on someone else's roll. Helps avoid suspicion.
-*   **`kakera_reaction_snipe_targets`**: A list of Discord usernames (lowercase). If populated, the bot will **only** click kakera on rolls from these specific users. If empty (`[]`), it clicks everyone's kakera. Useful to only snipe from friends/alts.
-*   **`dk_power_management`**: (Boolean) If `true`, the bot monitors your Kakera Power percentage via `$tu`. When your power drops below the cost of a single reaction, it automatically sends `$dk` to consume a DK item and restore power. This maximizes your DK item efficiency — it only uses one when truly needed.
-*   **`only_chaos`**: (Boolean) If `true`, the bot only clicks kakera buttons on characters that have **10+ keys** (Chaos Kakera). Chaos kakera consumes half the normal power cost, making this an efficient farming strategy.
-*   **`kakera_snipe_mode`**: (Boolean) Enables **Value Sniping** — the bot will claim characters rolled by others if their kakera value exceeds `kakera_snipe_threshold`, even if they're not on your wishlist. A way to passively build a high-value harem.
-*   **`kakera_snipe_threshold`**: The minimum kakera value required for Value Sniping. Only used when `kakera_snipe_mode` is `true`. Example: `400` means only snipe characters worth 400+ kakera.
-*   **`reactive_kakera_delay_range`**: A list of two numbers (e.g., `[0.3, 1.0]`). When the bot clicks a kakera button on its **own** rolls, it picks a random delay within this range. This adds natural variance to your click timing. The first number is the minimum delay, the second is the maximum.
-*   **`kakera_power_thresholds`**: A dictionary Mapping kakera emojis to minimum power requirements. Example: `{"kakeraY": 80, "kakeraO": 90}`. The bot will only click the specified kakera if your current power is at or above the threshold. Helps save power for higher tier kakera.
+---
 
-### 🛡️ 5. Humanization & Anti-Detection
-*   **`humanization_enabled`**: (Boolean) Master switch for humanization features. When `true`, the bot adds random jitter to its timing, checks for channel activity before rolling, and generally behaves more like a human player. **Strongly recommended** for long-term use.
-*   **`humanization_window_minutes`**: After a reset timer expires, the bot waits a random number of minutes between `0` and this value before starting its next cycle. Example: `40` means the bot could wait anywhere from 0 to 40 extra minutes after a reset. Higher values = more human-like but slower.
-*   **`humanization_inactivity_seconds`**: Before rolling, the bot checks the channel's last message timestamp. If someone posted within this many seconds, it waits until the channel has been "quiet" for this duration. Prevents the bot from rolling immediately after other users talk (which looks suspicious). Example: `180` (wait until 3 minutes of silence).
-*   **`inactive_hours`**: A list of time ranges (in **local 24-hour format**) during which the bot goes **completely silent** — no rolling, no sniping, no commands, no kakera clicks. This simulates a human sleep schedule or offline periods. Format: `[[start_hour, end_hour], ...]`. Supports overnight ranges.
-    *   Example: `[[1, 7]]` → Bot sleeps from 1:00 AM to 7:00 AM local time.
-    *   Example: `[[23, 7], [14, 15]]` → Bot sleeps from 11 PM to 7 AM and again from 2 PM to 3 PM.
-    *   If omitted or empty (`[]`), the bot is always active.
+## 🎲 Rolling
 
-### ⚙️ 6. Technical & Customization
-*   **`key_mode`**: (Boolean) If `true`, the bot rolls even when you have **no claim right available**. This is used to farm keys and kakera passively. The bot still clicks kakera buttons but won't attempt to claim characters unless a claim right or `$rt` becomes available.
-*   **`rt_ignore_min_kakera_for_wishlist`**: (Boolean) If `true`, the bot will use `$rt` (Reset Timer) to claim a **wishlist** character even if their kakera value is below your `min_kakera`. Because wishlist characters are rare, this ensures you never miss one due to a value filter.
-*   **`rt_only_self_rolls`**: (Boolean) If `true`, the bot will **never** use `$rt` to snipe another user's roll — it saves the RT exclusively for your own rolls. This prevents accidentally burning your RT on someone else's character and preserves it for when you roll something valuable yourself.
-*   **`claim_emojis`**: Custom list of emoji names/characters that the bot recognizes as "claim" buttons. Default: `["💖", "💗", "💘", "❤️", "💓", "💕", "♥️"]`. If set to `null` (or omitted), defaults are used. If set to an empty list `[]`, the bot won't click any claim buttons.
-*   **`kakera_emojis`**: Custom list of Mudae kakera emoji names the bot should click. Default: `["kakeraY", "kakeraO", "kakeraR", "kakeraW", "kakeraL", "kakeraP", "kakeraD", "kakeraC"]`. The bot clicks these in priority order: **P (free) > C > L > W > R > O > D > Y > G > T > kakera**. Sphere emojis are always clicked with maximum priority and consume no power.
-*   **`chaos_emojis`**: Custom list of Chaos Kakera emoji names (for characters with 10+ keys). Same format as `kakera_emojis`. Chaos reactions consume **half** the normal power cost.
-*   **`autostart`**: (Boolean) If `true`, the preset adds a shortcut in your Windows Startup folder, allowing the bot to run automatically in the background when the PC boots up.
+Controls how and when the bot sends roll commands.
+
+*   **Enable Rolling** (`rolling`): Master switch. If off, the bot enters **Ghost Mode** — it never rolls, only watches the channel and snipes from others.
+*   **Use Slash Commands** (`use_slash_rolls`): Send rolls as slash commands (`/wa`) instead of text. Gives a +10% kakera bonus, but requires a higher roll speed (2.0s+).
+*   **Delay Between Rolls** (`roll_speed`): Seconds between each roll command. Recommended: `0.4` for text, `2.0` for slash.
+*   **Internal Check Delay** (`delay_seconds`): Base delay for internal periodic checks after interval. Usually leave at `0`.
+*   **Startup Delay** (`start_delay`): Seconds to wait after connecting before the bot does anything. Useful for staggering multiple presets.
+*   **Roll Reset Interval** (`roll_interval`): Your server's roll reset interval in minutes. Default: `60`.
+*   **Time Rolls to End at Claim Reset** (`time_rolls_to_claim_reset`): Delay rolling so the last roll lands right after your claim resets — gives you a fresh claim for anything good that appears.
+
+---
+
+## 🔀 Stacked Rolls ($us)
+
+Automatically spend leftover rolls from the previous cycle.
+
+*   **Spend Stacked Rolls Automatically** (`auto_us_enabled`): Send `$us` to use leftover rolls from the last cycle.
+*   **Stop When Claim Becomes Available** (`auto_us_stop_on_claim`): Stop spending stacked rolls as soon as a claim right becomes available.
+*   **Max Stacked Rolls per Cycle** (`auto_us_limit`): Maximum stacked rolls to spend per cycle. `0` = no limit.
+
+---
+
+## 💖 Claiming
+
+Rules for which characters the bot claims.
+
+*   **Min Kakera to Claim** (`min_kakera`): Only auto-claim characters worth at least this much kakera. `0` = claim everything.
+*   **Claim Reset Interval** (`claim_interval`): Your server's claim reset interval in minutes. Default: `180`.
+*   **Keep Rolling Without a Claim Right** (`key_mode`): Keep rolling even when you have no claim right. Useful for farming keys and kakera passively.
+
+---
+
+## 🎯 Sniping
+
+Controls for claiming characters and clicking kakera — from both your own and others' rolls.
+
+*   **Snipe Characters from Others** (`snipe_mode`): Watch other players' rolls and claim characters that match your wishlist.
+*   **Snipe Delay** (`snipe_delay`): Seconds to wait before sniping. A small delay (0.2–2s) looks more natural.
+*   **Claim Anything Before Claim Reset Expires** (`snipe_ignore_min_kakera_reset`): If your claim resets within 60 minutes, claim anything to avoid wasting a claim right.
+*   **Instantly Claim Good Characters from Own Rolls** (`reactive_snipe_on_own_rolls`): Watch your own rolls in real-time and instantly claim wishlist or high-value characters mid-roll. **Highly recommended.**
+*   **Reactive Claim Delay** (`reactive_snipe_delay`): Seconds to wait before reactively claiming your own rolls. `0` = instant.
+*   **Snipe by Series Name** (`series_snipe_mode`): Snipe characters based on series name instead of character name.
+*   **Series Snipe Delay** (`series_snipe_delay`): Seconds to wait before a series-based snipe.
+*   **Snipe High-Value Characters from Others** (`kakera_snipe_mode`): Claim other players' characters if their kakera value exceeds the threshold, even if not on your wishlist.
+*   **Min Kakera for Value Sniping** (`kakera_snipe_threshold`): Minimum kakera value for value sniping.
+*   **Auto-Click Kakera on Others' Rolls** (`kakera_reaction_snipe_mode`): Automatically click kakera buttons on other players' rolls to earn kakera.
+*   **Kakera Click Delay** (`kakera_reaction_snipe_delay`): Seconds to wait before clicking kakera on someone else's roll.
+*   **Only Click Chaos Kakera** (`only_chaos`): Only click kakera on characters with 10+ keys (Chaos Kakera). Costs half the normal power.
+*   **Only Use $rt on Your Own Rolls** (`rt_only_self_rolls`): Never spend `$rt` to snipe someone else's roll — save it for your own.
+*   **Use $rt for Wishlist Even Below Min Kakera** (`rt_ignore_min_kakera_for_wishlist`): Use `$rt` to claim a wishlist character even if it's below your Min Kakera.
+
+---
+
+## 📋 Wishlists & Filters
+
+Character lists and user filters.
+
+*   **Character Wishlist** (`wishlist`): Character names to **always** claim regardless of kakera value. Must match Mudae's spelling exactly.
+*   **Series Wishlist** (`series_wishlist`): Series names to snipe from. Match is substring-based — "naruto" matches "Naruto Shippuden".
+*   **Never Claim These Characters** (`avoid_list`): Character names to **never** claim, even if they pass all other filters.
+*   **Only Click Kakera From These Users** (`kakera_reaction_snipe_targets`): Only click kakera on characters from these usernames. Leave empty to click everyone's.
+
+---
+
+## 😀 Emoji Overrides
+
+Custom emoji lists. Uncheck to use defaults. Check with an empty field to disable.
+
+*   **Claim Emojis** (`claim_emojis`): Emoji the bot treats as claim buttons. Default: heart emojis. Set to empty to disable claiming.
+*   **Kakera Emojis** (`kakera_emojis`): Kakera emoji the bot clicks, in priority order.
+*   **Chaos Emojis** (`chaos_emojis`): Chaos Kakera emoji (for 10+ key characters).
+*   **Sphere Perk Emojis** (`sphere_perk_emojis`): Kakera emoji to click when the Sphere perk is active.
+
+---
+
+## 🛡️ Anti-Detection
+
+Make the bot behave more like a human to avoid suspicion.
+
+*   **Enable Anti-Detection** (`humanization_enabled`): Add random timing jitter and activity checks. **Recommended for long-term use.**
+*   **Random Extra Wait After Reset** (`humanization_window_minutes`): After a reset, wait a random 0 to N extra minutes before the next cycle. Higher = more human-like but slower.
+*   **Wait for Channel Silence** (`humanization_inactivity_seconds`): Wait until the channel has been quiet for this many seconds before rolling.
+*   **Sleep Hours** (`inactive_hours`): Time ranges (24h local time) when the bot goes fully silent. Format: `[[start, end], ...]`. Example: `[[1, 7]]` = sleep 1 AM–7 AM. Supports overnight ranges like `[[23, 7]]`.
+*   **Kakera Click Delay on Own Rolls** (`reactive_kakera_delay_range`): Random delay range (e.g. `[0.3, 1.0]`) when clicking kakera on your own rolls. Adds natural variance.
+
+---
+
+## ⚙️ Advanced
+
+Power management, startup behavior, and diagnostics.
+
+*   **Auto $dk When Power Runs Low** (`dk_power_management`): Automatically send `$dk` when your Kakera Power drops below what a reaction costs.
+*   **Skip Startup Commands** (`skip_initial_commands`): On startup, only send `$tu` — skip `$limroul`, `$dk`, and `$daily`. Useful for minimal bot footprint.
+*   **Min Power per Kakera** (`kakera_power_thresholds`): Per-emoji minimum power requirements (e.g. `{"kakeraY": 80}`). The bot skips the emoji if your power is below the threshold.
+*   **Debug Mode** (`debug_mode`): Log every incoming roll to the console. Useful for troubleshooting.
