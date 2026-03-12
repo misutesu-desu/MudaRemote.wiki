@@ -32,6 +32,7 @@ Automatically spend leftover rolls from the previous cycle.
 *   **Spend Stacked Rolls Automatically** (`auto_us_enabled`): Send `$us` to use leftover rolls from the last cycle.
 *   **Stop When Claim Becomes Available** (`auto_us_stop_on_claim`): Stop spending stacked rolls as soon as a claim right becomes available.
 *   **Max Stacked Rolls per Cycle** (`auto_us_limit`): Maximum stacked rolls to spend per cycle. `0` = no limit.
+*   **Auto use $mk rolls** (`auto_mk_enabled`): Automatically use `$mk` rolls when available and power is sufficient.
 
 ---
 
@@ -104,7 +105,7 @@ Make the bot behave more like a human to avoid suspicion.
 
 Power management, startup behavior, and diagnostics.
 
-*   **Auto $dk When Power Runs Low** (`dk_power_management`): Automatically send `$dk` when your Kakera Power drops below what a reaction costs.
+*   **Auto $dk When Power Runs Low** (`dk_power_management`): Automatically send `$dk` when your Kakera Power drops below what a reaction costs. If `only_chaos` is active, the expected cost is halved automatically.
 *   **Skip Startup Commands** (`skip_initial_commands`): On startup, only send `$tu` — skip `$limroul`, `$dk`, and `$daily`. Useful for minimal bot footprint.
-*   **Min Power per Kakera** (`kakera_power_thresholds`): Per-emoji minimum power requirements (e.g. `{"kakeraY": 80}`). The bot skips the emoji if your power is below the threshold.
+*   **Min Power per Kakera** (`kakera_power_thresholds`): Per-emoji minimum power requirements (e.g. `{"kakeraY": 80, "chaos_kakeraY": 50}`). The bot skips the emoji if your power is below the threshold.
 *   **Debug Mode** (`debug_mode`): Log every incoming roll to the console. Useful for troubleshooting.
