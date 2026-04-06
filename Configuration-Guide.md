@@ -36,6 +36,16 @@ Automatically spend leftover rolls from the previous cycle.
 
 ---
 
+## 📅 Daily Rolls ($rolls)
+
+Settings for using the daily rolls granted by the `$rolls` command.
+
+*   **Automatically Use Daily Rolls** (`auto_rolls_enabled`): Automatically send `$rolls` to get fresh rolls when you run out.
+*   **Max Daily Roll Uses** (`auto_rolls_limit`): Maximum times to use `$rolls` per interval. `0` = use every time they are available.
+*   **Use Daily Rolls for Keys** (`auto_rolls_in_key_mode`): If enabled, the bot will use `$rolls` even when you don't have a claim right (as long as `key_mode` is also on).
+
+---
+
 ## 💖 Claiming
 
 Rules for which characters the bot claims.
@@ -43,6 +53,7 @@ Rules for which characters the bot claims.
 *   **Min Kakera to Claim** (`min_kakera`): Only auto-claim characters worth at least this much kakera. `0` = claim everything.
 *   **Claim Reset Interval** (`claim_interval`): Your server's claim reset interval in minutes. Default: `180`.
 *   **Keep Rolling Without a Claim Right** (`key_mode`): Keep rolling even when you have no claim right. Useful for farming keys and kakera passively.
+*   **Panic Roll When No Claim In Snipe Mode** (`panic_roll_minutes`): If you have a claim available, the bot will "Lurk" (staying in ghost/snipe mode) until X minutes before your claim resets. It then "Panics" and dumps all available rolls ($rolls, $us, and normal) to ensure the claim is used before it is lost.
 
 ---
 
