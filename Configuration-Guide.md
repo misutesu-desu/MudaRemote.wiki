@@ -53,7 +53,8 @@ Rules for which characters the bot claims.
 *   **Min Kakera to Claim** (`min_kakera`): Only auto-claim characters worth at least this much kakera. `0` = claim everything.
 *   **Claim Reset Interval** (`claim_interval`): Your server's claim reset interval in minutes. Default: `180`.
 *   **Keep Rolling Without a Claim Right** (`key_mode`): Keep rolling even when you have no claim right. Useful for farming keys and kakera passively.
-*   **Panic Roll When No Claim In Snipe Mode** (`panic_roll_minutes`): If you have a claim available, the bot will "Lurk" (staying in ghost/snipe mode) until X minutes before your claim resets. It then "Panics" and dumps all available rolls ($rolls, $us, and normal) to ensure the claim is used before it is lost.
+*   **Lurker Strategy** (`lurker_mode`): Enable this to wait until the "Panic Roll" window to start your own rolling sequence. This allows you to snipe from others while preserving your rolls for a guaranteed claim at the end of the cycle.
+*   **Panic Roll When No Claim In Snipe Mode** (`panic_roll_minutes`): If you have a claim available and Lurker Strategy is ON, the bot will wait until X minutes before your claim resets to start rolling.
 
 ---
 
