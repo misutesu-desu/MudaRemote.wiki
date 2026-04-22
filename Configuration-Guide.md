@@ -22,6 +22,7 @@ Controls how and when the bot sends roll commands.
 *   **Startup Delay** (`start_delay`): Seconds to wait after connecting before the bot does anything. Useful for staggering multiple presets.
 *   **Roll Reset Interval** (`roll_interval`): Your server's roll reset interval in minutes. Default: `60`.
 *   **Time Rolls to End at Claim Reset** (`time_rolls_to_claim_reset`): Delay rolling so the last roll lands right after your claim resets — gives you a fresh claim for anything good that appears.
+*   **Scheduled Roll Times** (`scheduled_roll_times`): Roll at specific times instead of interval loops. Format: `["14:00", "18:30"]` (24h local time, comma-separated). When humanization is enabled, the bot adds a random jitter delay before starting — it never rolls at exactly :00. Leave empty to use the normal interval-based system.
 
 ---
 
@@ -76,6 +77,7 @@ Controls for claiming characters and clicking kakera — from both your own and 
 *   **Only Click Chaos Kakera** (`only_chaos`): Only click kakera on characters with 10+ keys (Chaos Kakera). Costs half the normal power.
 *   **Only Use $rt on Your Own Rolls** (`rt_only_self_rolls`): Never spend `$rt` to snipe someone else's roll — save it for your own.
 *   **Use $rt for Wishlist Even Below Min Kakera** (`rt_ignore_min_kakera_for_wishlist`): Use `$rt` to claim a wishlist character even if it's below your Min Kakera.
+*   **Main Account Wishlist Sync** (`main_account_id`): Set your main account's Discord user ID here. When running on an alt account, the bot will instantly priority-claim any wishlist character rolled by the main account — with near-zero delay. Leave empty to disable.
 
 ---
 
@@ -98,6 +100,8 @@ Custom emoji lists. Uncheck to use defaults. Check with an empty field to disabl
 *   **Kakera Emojis** (`kakera_emojis`): Kakera emoji the bot clicks, in priority order.
 *   **Chaos Emojis** (`chaos_emojis`): Chaos Kakera emoji (for 10+ key characters).
 *   **Sphere Perk Emojis** (`sphere_perk_emojis`): Kakera emoji to click when the Sphere perk is active.
+*   **Claim Reaction Emojis** (`randomized_claim_reactions`): When claim buttons are absent and the bot falls back to emoji reactions, it randomly picks from this list instead of always using 💖. Reduces detection. Default: `["💖", "💗", "💘", "❤️", "👍", "🔥"]`.
+*   **Kakera Priority Order** (`kakera_priority_order`): Controls which kakera buttons get clicked first when multiple appear. Listed highest priority first. Spheres and `kakeraP` are always forced to max priority regardless of this setting. Default: `["kakeraP", "kakeraC", "kakeraL", "kakeraW", "kakeraR", "kakeraO", "kakeraD", "kakeraY", "kakeraG", "kakeraT", "kakera"]`.
 
 ---
 
@@ -118,6 +122,7 @@ Make the bot behave more like a human to avoid suspicion.
 Power management, startup behavior, and diagnostics.
 
 *   **Auto $dk When Power Runs Low** (`dk_power_management`): Automatically send `$dk` when your Kakera Power drops below what a reaction costs. If `only_chaos` is active, the expected cost is halved automatically.
+*   **Maximum DK Power** (`max_dk_power`): Your account's maximum Kakera Reaction Power percentage. Late-game users with power upgrades should set this to their actual max (e.g. `320`). The bot uses this to cap regeneration and `$dk` restores correctly. Default: `100`.
 *   **Skip Startup Commands** (`skip_initial_commands`): On startup, only send `$tu` — skip `$limroul`, `$dk`, and `$daily`. Useful for minimal bot footprint.
 *   **Min Power per Kakera** (`kakera_power_thresholds`): Per-emoji minimum power requirements (e.g. `{"kakeraY": 80, "chaos_kakeraY": 50}`). The bot skips the emoji if your power is below the threshold.
 *   **Debug Mode** (`debug_mode`): Log every incoming roll to the console. Useful for troubleshooting.
