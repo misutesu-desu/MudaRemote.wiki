@@ -92,7 +92,8 @@ Character lists and user filters.
 *   **Series Wishlist** (`series_wishlist`): Series names to snipe from. Match is substring-based — "naruto" matches "Naruto Shippuden".
 *   **Never Claim These Characters** (`avoid_list`): Character names to **never** claim, even if they pass all other filters.
 *   **Only Click Kakera From These Users** (`kakera_reaction_snipe_targets`): Only click kakera on characters from these usernames. Leave empty to click everyone's.
-*   **Kakera Farm Character** (`farm_character`): Name of a high-value character to endlessly farm. The bot will automatically `$forcedivorce` and confirm `y` before rolling, then `$rt` and `$forcedivorce` again after claiming them.
+*   **Enable Kakera Farming Loop** (`farm_character_enabled`): Master toggle for the auto-forcedivorce loop.
+*   **Kakera Farm Character** (`farm_character`): Name of a high-value character to endlessly farm. The bot will automatically `$forcedivorce` and confirm `y` before rolling, then `$rt` and `$forcedivorce` again after claiming them. Only active when the toggle above is ON.
 
 ---
 
