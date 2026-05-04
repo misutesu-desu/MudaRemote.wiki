@@ -4,6 +4,7 @@ Settings for connecting the bot to Discord and basic setup.
 
 *   **Discord Token** (`token`): Your Discord account token. Used to log in as a self-bot. **Never share this.**
 *   **Channel ID** (`channel_id`): The ID of the Discord channel the bot operates in. Right-click a channel → Copy Channel ID (requires Developer Mode).
+*   **Command Channel ID** (`command_channel_id`): Send non-roll commands (`$tu`, `$daily`, `$dk`, `$rolls`) to a separate channel to keep the main roll channel clean. Leave empty to use the main channel for everything.
 *   **Self-Bot Prefix** (`prefix`): The self-bot's own command prefix. Set to something you'll never type, like `"/////////////"`.
 *   **Mudae Prefix** (`mudae_prefix`): The prefix your server's Mudae bot uses. Usually `$`.
 *   **Roll Command** (`roll_command`): Which Mudae roll command to use (`wa`, `ha`, `ma`, `wg`, etc.).
@@ -16,8 +17,8 @@ Settings for connecting the bot to Discord and basic setup.
 Controls how and when the bot sends roll commands.
 
 *   **Enable Rolling** (`rolling`): Master switch. If off, the bot enters **Ghost Mode** — it never rolls, only watches the channel and snipes from others.
-*   **Use Slash Commands** (`use_slash_rolls`): Send rolls as slash commands (`/wa`) instead of text. Gives a +10% kakera bonus, but requires a higher roll speed (2.0s+).
-*   **Delay Between Rolls** (`roll_speed`): Seconds between each roll command. Recommended: `0.4` for text, `2.0` for slash.
+*   **Use Slash Commands** (`use_slash_rolls`): Send rolls as slash commands (`/wa`) instead of text. Gives a +10% kakera bonus. **Note:** When active, a safety limit of 2.0s minimum delay is enforced to prevent API bans.
+*   **Delay Between Rolls** (`roll_speed`): Seconds between each roll command. Recommended: `0.4` for text, `2.0` for slash. **Note:** Every roll now includes a micro-randomization jitter (0.05s-0.25s) for stealth.
 *   **Internal Check Delay** (`delay_seconds`): Base delay for internal periodic checks after interval. Usually leave at `0`.
 *   **Startup Delay** (`start_delay`): Seconds to wait after connecting before the bot does anything. Useful for staggering multiple presets.
 *   **Roll Reset Interval** (`roll_interval`): Your server's roll reset interval in minutes. Default: `60`.
@@ -77,6 +78,8 @@ Controls for claiming characters and clicking kakera — from both your own and 
 *   **Only Click Chaos Kakera** (`only_chaos`): Only click kakera on characters with 10+ keys (Chaos Kakera). Costs half the normal power.
 *   **Only Use $rt on Your Own Rolls** (`rt_only_self_rolls`): Never spend `$rt` to snipe someone else's roll — save it for your own.
 *   **Use $rt for Wishlist Even Below Min Kakera** (`rt_ignore_min_kakera_for_wishlist`): Use `$rt` to claim a wishlist character even if it's below your Min Kakera.
+*   **Auto $rt After Claim** (`auto_rt_after_claim`): Automatically send `$rt` immediately after a successful claim to reset your timer and keep rolling. Only triggers if more rolls are left and reset isn't naturally near.
+*   **MK Kakera Only** (`mk_only`): Ignore all normal kakera buttons. Only click crystals spawned by your own `$mk` rolls. Saves power for your own high-value spawns.
 *   **Main Account Wishlist Sync** (`main_account_id`): Set your main account's Discord user ID here. When running on an alt account, the bot will instantly priority-claim any wishlist character rolled by the main account — with near-zero delay. Leave empty to disable.
 
 ---
@@ -89,6 +92,7 @@ Character lists and user filters.
 *   **Series Wishlist** (`series_wishlist`): Series names to snipe from. Match is substring-based — "naruto" matches "Naruto Shippuden".
 *   **Never Claim These Characters** (`avoid_list`): Character names to **never** claim, even if they pass all other filters.
 *   **Only Click Kakera From These Users** (`kakera_reaction_snipe_targets`): Only click kakera on characters from these usernames. Leave empty to click everyone's.
+*   **Kakera Farm Character** (`farm_character`): Name of a high-value character to endlessly farm. The bot will automatically `$forcedivorce` and confirm `y` before rolling, then `$rt` and `$forcedivorce` again after claiming them.
 
 ---
 
@@ -110,6 +114,9 @@ Custom emoji lists. Uncheck to use defaults. Check with an empty field to disabl
 Make the bot behave more like a human to avoid suspicion.
 
 *   **Enable Anti-Detection** (`humanization_enabled`): Add random timing jitter and activity checks. **Recommended for long-term use.**
+*   **Micro-Randomization:** All interactions (rolling, sniping, clicking, commands) now include invisible timing jitters (0.05s-0.25s) to break any recognizable millisecond patterns.
+*   **Snipe Chat Reactions** (`enable_snipe_chat_reactions`): Send a random chat message after successfully sniping a character from someone else. Makes the bot look like a real player reacting to a win.
+*   **Snipe Chat Messages** (`snipe_chat_messages`): List of messages to pick from for snipe reactions (e.g. `["omg", "ezz", "lucky"]`).
 *   **Random Extra Wait After Reset** (`humanization_window_minutes`): After a reset, wait a random 0 to N extra minutes before the next cycle. Higher = more human-like but slower.
 *   **Wait for Channel Silence** (`humanization_inactivity_seconds`): Wait until the channel has been quiet for this many seconds before rolling.
 *   **Sleep Hours** (`inactive_hours`): Time ranges (24h local time) when the bot goes fully silent. Format: `[[start, end], ...]`. Example: `[[1, 7]]` = sleep 1 AM–7 AM. Supports overnight ranges like `[[23, 7]]`.
@@ -122,6 +129,8 @@ Make the bot behave more like a human to avoid suspicion.
 Power management, startup behavior, and diagnostics.
 
 *   **Auto $dk When Power Runs Low** (`dk_power_management`): Automatically send `$dk` when your Kakera Power drops below what a reaction costs. If `only_chaos` is active, the expected cost is halved automatically.
+*   **Master Auto $dk Toggle** (`auto_dk_enabled`): Global switch for all automatic `$dk` usage.
+*   **Only Click Kakera on Perk 5 Characters** (`op_perk_5_only`): Inspect characters for maxed `$op` perks (Spheres). If not present, the bot skips the kakera button to save power.
 *   **Maximum DK Power** (`max_dk_power`): Your account's maximum Kakera Reaction Power percentage. Late-game users with power upgrades should set this to their actual max (e.g. `320`). The bot uses this to cap regeneration and `$dk` restores correctly. Default: `100`.
 *   **Skip Startup Commands** (`skip_initial_commands`): On startup, only send `$tu` — skip `$limroul`, `$dk`, and `$daily`. Useful for minimal bot footprint.
 *   **Min Power per Kakera** (`kakera_power_thresholds`): Per-emoji minimum power requirements (e.g. `{"kakeraY": 80, "chaos_kakeraY": 50}`). The bot skips the emoji if your power is below the threshold.
