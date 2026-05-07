@@ -143,7 +143,7 @@
 ---
 
 ## 😀 8. Emoji Overrides
-*Customizing buttons. (If you don't know what this means, leave them as default!)*
+*Customizing buttons.*
 
 *   **Claim Emojis** (`claim_emojis`): What hearts the bot looks for to click.
 *   **Kakera Emojis** (`kakera_emojis`): The kakeras the bot clicks.
@@ -158,7 +158,6 @@
 ---
 
 ## 🛡️ 9. Anti-Detection (Looking Like a Human)
-*Highly recommended settings to make sure server admins don't realize you are a bot.*
 
 *   **Enable Anti-Detection** (`humanization_enabled`)
     *   **What it does:** Master switch to humanization
