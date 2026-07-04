@@ -69,6 +69,7 @@
 *   **Kakera Collection Delay** (`kakera_reaction_snipe_delay`): Delay in seconds before clicking others' crystals.
 *   **Chaos Kakera Only** (`only_chaos`): Only clicks crystals that cost half-power (characters with 10+ keys).
 *   **MK Kakera Only** (`mk_only`): Only clicks crystals spawned by your own $mk rolls.
+*   **Immediate Kakera Click** (`immediate_kakera_click`): Clicks crystals instantly during rolls instead of waiting for all rolls to finish.
 *   **Private Restore** (`rt_only_self_rolls`): Saves your $rt command to only reset claims on your own rolls.
 *   **Restore for Wishlist** (`rt_ignore_min_kakera_for_wishlist`): Uses $rt for wishlist characters even if their value is low.
 *   **Auto $rt After Claim** (`auto_rt_after_claim`): Instantly types $rt to reset your claim right after a successful claim.
