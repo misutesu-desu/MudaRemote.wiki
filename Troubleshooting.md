@@ -1,96 +1,478 @@
 # 🛠️ Troubleshooting & FAQ
 
-Welcome to the MudaRemote Troubleshooting Guide! If your bot is acting weird, crashing, or ignoring characters, you will likely find the solution here.
+> This guide applies to **MudaRemote v4.6.8** and covers the questions most frequently asked in the Discord support channels.
+
+Before troubleshooting:
+
+1. Save your preset.
+2. Stop and restart the affected preset.
+3. Make sure the same preset is not running twice.
+4. Enable **Debug Mode** if the problem continues.
+5. Never share your Discord token.
 
 ---
 
-## 💻 Installation & Startup Errors
+# 💻 Installation & Startup
 
-### ❌ Error: `pip is not recognized as an internal or external command`
-**Cause:** Python was installed without adding it to your system's PATH.
-**Solution:** 
-1. Reinstall Python.
-2. At the very bottom of the installation screen, **make sure to check the box that says "Add Python to PATH"**.
-3. Restart your PC or terminal and try the `pip install` command again.
+## ❌ `pip is not recognized as an internal or external command`
 
-### ❌ Error: `BotBase.__init__() missing 1 required keyword-only argument: 'intents'` OR `Improper token has been passed`
-**Cause:** You have the official `discord.py` library installed, which conflicts with `discord.py-self` (required for self-bots). Also, very new Python versions (like 3.14+) can cause compatibility issues.
-**Solution:**
-1. Open your terminal/CMD and run: `pip uninstall discord.py`
-2. Then run: `pip install discord.py-self`
-3. *Recommended:* Use **Python 3.9 or 3.10** for maximum stability.
+Try running pip through Python:
 
-### ❌ Error: The terminal opens and closes instantly when I click "Launch Bot"
-**Cause:** There is a hidden error (usually a typo in your JSON or a missing module) causing the bot to crash before you can read the text.
-**Solution:** 
-Open your bot's folder, click on the address bar at the top, type `cmd`, and press Enter. In the black window that opens, type `python mudae_bot.py`. It will now show you the exact error instead of closing.
-*(If it says `ModuleNotFoundError: No module named 'audioop-lts'`, run `pip install audioop-lts`).*
+```bash
+python -m pip install -r requirements.txt
+```
+
+On Windows, use this if `python` does not work:
+
+```bash
+py -m pip install -r requirements.txt
+```
+
+If neither command works, reinstall Python and enable **Add Python to PATH** during installation.
+
+Run the command from inside the extracted MudaRemote folder.
 
 ---
 
-## 🎲 Rolling & Claiming Issues
+## ❌ I see `>>>` when entering commands
 
-### ❓ The bot ignores my wishlisted characters or fails to claim!
-**Cause 1: Mudae Footer is ON.** If you have Mudae's footer setting enabled, the bot cannot properly read the character's data.
-**Solution 1:** Go to your server and type `$setfooter off`.
-**Cause 2: Wrong Claim Emoji.** The bot doesn't know which button to click.
-**Solution 2:** Check your server's claim button emoji. In the Preset Editor's **Claim Emojis** section, use the *actual* emoji (e.g., `❤️` or `👍`), NOT the text name (like `:heart:`). If your server uses default buttons, uncheck the override box in the Editor to use defaults.
+You opened the Python shell instead of Command Prompt.
 
-### ❓ The bot claims random cheap characters right before the reset!
-**Cause:** You have the **Panic Claim** (`snipe_ignore_min_kakera_reset`) feature enabled. This feature forces the bot to claim *anything* in the last few minutes so you don't waste a claim right.
-**Solution:** Turn off **Panic Claim** in your Preset Editor.
+Exit it:
 
-### ❓ The bot thinks every character has "0 ka" and acts weird
-**Cause:** The bot cannot read kakera values because they are hidden on your server.
-**Solution:** You must enable kakera values on your server by typing `$togglekakerarolls`.
+```python
+exit()
+```
 
-### ❓ Error: `Slash /tu: FAIL - Could not fetch Mudae slash commands`
-**Cause:** Discord rate-limits slash commands heavily, or your bot doesn't have permission to use slash commands in that channel.
-**Solution:** 
-1. Make sure you have permission to use `/wa` manually in that channel.
-2. If you are using Slash Commands, your **Roll Speed** must be at least `2.0` seconds. Anything faster will get you rate-limited by Discord.
+Then:
+
+1. Open the MudaRemote folder in File Explorer.
+2. Click the address bar.
+3. Type `cmd`.
+4. Press Enter.
+
+Run MudaRemote commands in the black Command Prompt window, not after `>>>`.
 
 ---
 
-## 💎 Kakera & Power Management
+## ❌ `BotBase.__init__() missing ... intents`
 
-### ❓ The bot is ignoring Kakera buttons!
-**Cause:** Bad emoji configuration or conflicting settings.
-**Solution:**
-1. Did you accidentally enable **MK Kakera Only** (`mk_only`)? If yes, it will ignore all kakera except from `$mk` rolls.
-2. In the Preset Editor, **uncheck** the Custom Kakera Emojis boxes unless your server uses custom emotes.
-3. If your server uses `$toggleletters` (which changes Kakera names to things like `kakeraY2`), don't worry! The bot automatically ignores the "2" and clicks them anyway.
+## ❌ `cannot import name 'commands' from discord.ext`
 
-### ❓ The bot uses `$dk` when my power is still high!
-**Cause:** In the late game, users can have over 100% max power (e.g., 320%). The bot defaults to 100% max power calculation, so it gets confused.
-**Solution:** In the Preset Editor, find **Maximum DK Power** and set it to your actual max capacity (e.g., `320`).
+The official `discord.py` package conflicts with `discord.py-self`.
 
----
+Run:
 
-## 👥 Multi-Account Sync & General Setup
+```bash
+python -m pip uninstall -y discord.py discord.py-self
+python -m pip install -r requirements.txt
+```
 
-### ❓ How do I run the bot on multiple accounts without them overlapping?
-**Solution:** Use the Preset Editor to create a separate preset for each account. To prevent them from sending commands at the exact same time, use the **Wait Before Starting (start_delay)** setting.
-*Example:* Set Account 1 start delay to `0`, Account 2 to `600` (10 minutes), and Account 3 to `1200`.
-
-### ❓ The bot spams `$tu` every time my internet reconnects
-**Solution:** This was fixed in recent updates. Make sure you are using the latest version of `mudae_bot.py`. The bot now remembers its timers even if the Discord gateway reconnects.
+Do not edit the source code to manually add Discord intents.
 
 ---
 
-## 📱 How to run MudaRemote on Android (Termux)
-*(Thanks to community member kr0o for this guide)*
+## ❌ The window opens and immediately closes
 
-You can run this bot 24/7 on your Android phone using Termux.
-1. Download Termux from F-Droid.
-2. Run this command to install dependencies:
-   `pkg update && pkg upgrade -y && pkg install python python-tkinter git -y`
-3. Clone the bot:
-   `git clone https://github.com/misutesu-desu/MudaRemote.git`
-   `cd MudaRemote`
-4. Install libraries:
-   `pip install discord.py-self inquirer requests`
-5. *(Optional)* If you want to use the GUI Preset Editor on mobile, you need `Termux:X11`. Otherwise, just manually edit the `presets.json` file using a text editor.
-6. Run the bot:
-   `python mudae_bot.py --preset "YourPresetName"`
-*(Don't forget to disable battery optimization for Termux so it runs in the background!)*
+Check:
+
+```text
+logs.txt
+```
+
+For a source installation, start MudaRemote from a terminal so the error stays visible:
+
+```bash
+python mudae_preset_editor.py
+```
+
+Common causes include:
+
+* Missing token
+* Invalid preset
+* Wrong working directory
+* Missing dependencies
+* Invalid `presets.json`
+* Missing project files
+
+---
+
+## ❌ `Login failed` or `401 Unauthorized`
+
+The token stored for that preset cannot authenticate.
+
+1. Open the affected preset.
+2. Enter a current token.
+3. Click **Save Changes**.
+4. Stop the old process.
+5. Launch the preset again.
+
+The token field may appear empty after reopening the Editor because MudaRemote stores tokens separately from `presets.json`.
+
+Never post your token in Discord.
+
+---
+
+## ❌ `Unknown Channel`
+
+The configured Channel ID is wrong or inaccessible.
+
+Verify that:
+
+* It is a text-channel ID.
+* It is not a server, category or message ID.
+* The account can view the channel.
+* The account can send messages.
+* The account can read message history.
+* Mudae works in that channel.
+
+If **Command Channel ID** is empty, commands such as `$tu` are sent in the Roll Channel.
+
+---
+
+# 🔄 `$tu` and Rolling
+
+## ❌ The bot keeps sending `$tu`
+
+First check the **Roll Type** field.
+
+Correct:
+
+```text
+wa
+ha
+wg
+hg
+```
+
+Incorrect:
+
+```text
+$wa
+$ha
+/wa
+/ha
+```
+
+The Mudae prefix is configured separately.
+
+Also make sure:
+
+* The same preset is not running twice.
+* Another MudaRemote process is not using the same account.
+* Claim and Roll Intervals match the server.
+* Slash commands work in the configured channel.
+
+If `$tu` still repeats, enable Debug Mode and send the complete raw `$tu` response with the surrounding logs.
+
+---
+
+## ❓ Why does MudaRemote send `$tu` at startup?
+
+This is normal.
+
+MudaRemote uses `$tu` to learn:
+
+* Claim availability
+* Roll count and reset
+* `$rt`
+* Kakera power
+* `$dk`
+* Other enabled command states
+
+A snipe-only preset normally performs this handshake and then enters **Ghost Mode**, where it waits silently.
+
+---
+
+## ❌ The bot has rolls but does not roll
+
+Check:
+
+* **Automatic Rolling** is enabled.
+* Roll Type does not contain `$` or `/`.
+* The bot is not paused.
+* Inactive Hours are not active.
+* Maintenance mode is not active.
+* Smart Claim Timing is not intentionally waiting.
+* `$tu` actually reports available rolls.
+* The Roll Channel is accessible.
+
+The following logs usually mean the bot is waiting normally:
+
+```text
+Humanized Waiting
+Timing rolls to finish after reset
+Rolls: 0
+Snipe-only: Entering Ghost Mode
+```
+
+---
+
+# 💖 Claiming & Wishlist
+
+## ❌ The bot ignores a wishlist character
+
+Check:
+
+* The character is in the Wishlist.
+* The preset was saved and restarted.
+* The character is not in the Avoid List.
+* A claim or `$rt` is available.
+* A valid claim button is present.
+* The claim emoji is allowed.
+* Minimum Kakera and rank filters allow it.
+* **Instant Self-Claim** is enabled for your own rolls.
+* **Character Sniping** is enabled for other users' rolls.
+
+Enable Debug Mode and look for:
+
+```text
+Wishlist: True
+Action: Targeted for Claim
+```
+
+If the log says it targeted the character but no claim occurred, send the complete embed and logs.
+
+---
+
+## ❌ My Series Wishlist does nothing
+
+Entering a series name is not enough.
+
+You must also enable:
+
+> **Series Sniping**
+
+Series Sniping watches the configured channels and may target series characters rolled by other users as well.
+
+---
+
+## ❌ Every character is shown as `0 ka`
+
+Kakera values are hidden on the server.
+
+Enable them with:
+
+```text
+$togglekakerarolls
+```
+
+Without visible values, MudaRemote cannot correctly use:
+
+* Minimum Kakera
+* Value Sniping
+* Highest-value selection
+* Kakera-based Panic Claim rules
+
+---
+
+## ❌ `Claim Verification: Inconclusive`
+
+This does not automatically mean the button was never clicked.
+
+It means MudaRemote could not find enough evidence to confirm who received the character.
+
+Check the actual Discord messages. If this happens repeatedly, send:
+
+* The complete character embed
+* The claim or cooldown message
+* Debug logs from detection through verification
+* The raw `$tu` response afterward
+* Your Mudae language
+
+Also state whether MudaRemote clicked the button, sent `$rt`, or ignored the message.
+
+---
+
+# 💎 Kakera
+
+## ❌ The bot ignores Kakera buttons
+
+The most common causes are:
+
+### MK Kakera Only is enabled
+
+When enabled, normal roll Kakera is ignored and only `$mk` rolls are considered.
+
+Disable:
+
+> **MK Kakera Only**
+
+unless that is the behavior you want.
+
+### The emoji list is incomplete
+
+An enabled **Kakera Emojis** or **Chaos Emojis** override acts as a whitelist.
+
+Any emoji missing from the list will be ignored.
+
+Disable the override to restore the defaults, or add the exact internal emoji name.
+
+### The power threshold is too high
+
+Check **Kakera Power Thresholds**.
+
+Example:
+
+```text
+kakeraY:80
+```
+
+means yellow Kakera is skipped below 80% power.
+
+### Auto-Collect Kakera is disabled
+
+**Auto-Collect Kakera** controls reactions on other users' rolls.
+
+MudaRemote can still collect Kakera from its own automated rolls when this is disabled.
+
+---
+
+## ❌ The bot waits until all rolls finish before clicking Kakera
+
+Enable:
+
+> **Immediate Kakera Click**
+
+When enabled, eligible Kakera is clicked while the batch is still rolling.
+
+When disabled, MudaRemote waits until the batch finishes and sorts the available buttons using the Kakera Priority Order.
+
+For very large roll batches, early buttons may expire before delayed processing begins.
+
+**Immediate Kakera Click and Instant Self-Claim are different settings.**
+
+---
+
+## ❓ How do I collect Kakera only from my own rolls?
+
+Disable:
+
+> **Auto-Collect Kakera**
+
+MudaRemote will stop collecting Kakera from other users' rolls but will continue handling eligible Kakera from its own automated rolls.
+
+---
+
+## ❌ Auto `$dk` does not activate even though power looks low
+
+Make sure both are enabled:
+
+* **Auto `$dk`**
+* **Smart Power Refill**
+
+Smart Power Refill does not use `$dk` merely because power looks low.
+
+It waits until the current power is lower than the calculated cost of the next eligible Kakera reaction.
+
+Also check:
+
+* A `$dk` use is actually available.
+* **Maximum DK Power** matches your account.
+* `$tu` correctly reports power and reaction cost.
+
+---
+
+# 👥 Multiple Accounts
+
+## ❓ How do I run MudaRemote on multiple accounts?
+
+Create and save a separate preset for each account.
+
+From the Editor, start each required preset.
+
+From the command line:
+
+```bash
+python mudae_preset_editor.py --preset "Main" "Alt"
+```
+
+To run every saved preset:
+
+```bash
+python mudae_preset_editor.py --all
+```
+
+MudaRemote automatically adds a startup delay between active presets.
+
+Do not open a separate MudaRemote instance for every account unless necessary. Presets running in one process can coordinate claim attempts more safely.
+
+---
+
+## ❓ Can I use the same account in multiple channels?
+
+Create a separate preset for each channel.
+
+Each preset should have its own:
+
+* Roll Channel ID
+* Command Channel ID when needed
+* Wishes and filters
+* Timing configuration
+
+Be careful not to launch duplicate presets for the same channel.
+
+---
+
+# 📱 Termux
+
+## ❌ How do I run MudaRemote on Android?
+
+Install Termux from F-Droid, then run:
+
+```bash
+pkg update && pkg upgrade -y
+pkg install python python-tkinter git -y
+git clone https://github.com/misutesu-desu/MudaRemote.git
+cd MudaRemote
+python -m pip install -r requirements.txt
+```
+
+Run one preset:
+
+```bash
+python mudae_bot.py --preset "PresetName"
+```
+
+Run all presets:
+
+```bash
+python mudae_bot.py --all
+```
+
+Disable Android battery optimization for Termux if the process stops in the background.
+
+The desktop `p` pause shortcut is not available in Termux. Use `Ctrl+C` to stop the process.
+
+---
+
+# 🐛 Before Reporting a Bug
+
+Include all of the following in your first message:
+
+```text
+MudaRemote version: 4.6.8
+Operating system:
+Installation type: EXE / Source / Git / Termux
+Preset name:
+Mudae language:
+Expected behavior:
+Actual behavior:
+Approximate time of the issue:
+```
+
+Attach:
+
+1. The relevant section of `logs.txt`
+2. Logs from before and after the problem
+3. A complete screenshot of the Mudae message or embed
+4. Raw `$tu` output when claims, rolls, timers or power are involved
+5. Relevant preset settings with the token removed
+
+Do not send only:
+
+```text
+It doesn't work.
+```
+
+The logs, complete embed and raw `$tu` response are usually required to identify what differs in your setup.
