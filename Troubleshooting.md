@@ -1,6 +1,5 @@
 # 🛠️ Troubleshooting & FAQ
 
-> This guide applies to **MudaRemote v4.6.8** and covers the questions most frequently asked in the Discord support channels.
 
 Before troubleshooting:
 
